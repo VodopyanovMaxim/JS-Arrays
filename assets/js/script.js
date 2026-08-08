@@ -41,3 +41,48 @@ for (let i = 0; i < array2.length; i++) {
 console.log(`Кількість додатних елементів в масиві дорівнює ${result}`);
 console.groupEnd();
 console.groupEnd();
+
+console.group("Task 3");
+console.group("3.1");
+let array3 = [-1, 5, 0, 9, -10];
+const array3filtered = array3.filter((e) => e !== 0);
+console.log(`Масив ${array3} без нульових чисел: ${array3filtered}`);
+console.groupEnd();
+console.group("3.2");
+array3 = [99, 5, 0, 9, 30];
+const array3mapped = array3.map((e) => e / 100);
+console.log(`Елементи масиву ${array3} поділені на 100: ${array3mapped}`);
+console.groupEnd();
+console.group("3.3");
+array3 = [1, 2, 3, 4, 5];
+array3.forEach((e) => {
+  console.log(Math.pow(e, 3));
+});
+console.groupEnd();
+console.group("3.4");
+function checkForSquare(arr) {
+  const idx = arr.findIndex((e) => Math.sqrt(e) === 100);
+  if (idx === -1) {
+    return false;
+  }
+  arr.splice(idx, 1);
+  return true;
+}
+array3 = [10, 100, 1000, 10000, 999];
+console.log(
+  `Масив до аналізу: ${array3}\n${checkForSquare(array3) ? "Елемент знайдено та видалено" : "Елемент не знайдено"}: ${array3}`,
+);
+array3 = [10, 100, 1000, 999, 999];
+console.log(
+  `Масив до аналізу: ${array3}\n${checkForSquare(array3) ? "Елемент знайдено та видалено" : "Елемент не знайдено"}: ${array3}`,
+);
+console.groupEnd();
+console.group("3.5");
+array3 = [1, 25, 40, 90, 50, 41, 39, -39, 21];
+let index = array3.find((e) => e > 50);
+console.log(`${index}`);
+array3 = [1, 25, 40, 41, 39, -39, 21];
+index = array3.find((e) => e > 50);
+console.log(`${index}`);
+console.groupEnd();
+console.groupEnd();
